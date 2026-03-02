@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload ERP Data | Factory Production Analytics</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            corePlugins: { preflight: false },
+            theme: {
+                extend: {
+                    colors: {
+                        primary: 'var(--primary)',
+                        secondary: 'var(--text-secondary)'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['"Plus Jakarta Sans"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <!-- Animated Background Blobs -->
+    <div class="blob-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay">
+        <div class="spinner"></div>
+        <h3>Parsing ERP Data...</h3>
+        <p>Please wait while we process the factory records.</p>
+    </div>
+
+    <div class="upload-wrapper">
+        <div class="glass-panel upload-card relative">
+            <a href="dashboard.html"
+                class="absolute top-6 left-6 text-gray-500 hover:text-primary transition-colors tooltip-trigger"
+                data-tooltip="Back to Dashboard">
+                <div
+                    class="w-10 h-10 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center hover:bg-primary/10 transition-colors">
+                    <i class="fa-solid fa-arrow-left text-lg"></i>
+                </div>
+            </a>
+            <div class="logo-container flex items-center justify-center mb-4 border-none p-0">
+                <div class="logo-icon text-3xl text-primary"><i class="fa-solid fa-industry"></i></div>
+            </div>
+            <h1
+                class="text-3xl font-heading font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-primary to-purple-600 mb-2">
+                MEP FAN LTD.</h1>
+            <p class="text-gray-500 mb-6">Upload 2026 Yearly Ceiling Fan Production Report (.xlsx)</p>
+
+            <div class="drop-zone" id="drop-zone">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <h3 style="margin-bottom: 0.5rem; color: var(--text-primary);">Drag & Drop your Excel file here
+                </h3>
+                <p style="margin-bottom: 0;">or click to browse from your computer</p>
+                <input type="file" id="file-input" accept=".xlsx, .xls" style="display: none;">
+            </div>
+
+            <div id="file-info"
+                style="display: none; margin-top: 1.5rem; text-align: left; padding: 1rem; background: rgba(16, 185, 129, 0.1); border-radius: 10px; border: 1px solid rgba(16, 185, 129, 0.3);">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <i class="fa-solid fa-file-excel" style="color: var(--success); font-size: 1.5rem;"></i>
+                        <div>
+                            <h4 id="file-name" style="margin: 0; color: var(--text-primary); font-size: 0.875rem;">
+                                filename.xlsx</h4>
+                            <span id="file-size" style="color: var(--text-secondary); font-size: 0.75rem;">2.4
+                                MB</span>
+                        </div>
+                    </div>
+                    <button id="remove-file-btn"
+                        style="background: transparent; border: none; color: var(--danger); cursor: pointer; padding: 0.25rem;"><i
+                            class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+
+            <div id="password-section" style="display: none;" class="mt-6 text-left">
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Enter Access
+                    Password</label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fa-solid fa-lock text-gray-400"></i>
+                    </div>
+                    <input type="password" id="upload-password" placeholder="••••••••"
+                        class="pl-10 w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white/50 dark:bg-black/20 text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+                </div>
+                <p id="password-error" class="text-red-500 text-xs mt-1 hidden">Incorrect password. Access
+                    denied.</p>
+            </div>
+
+            <button class="btn-primary mt-6 w-full opacity-50 cursor-not-allowed" id="process-btn" disabled>
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Unlock & Generate Dashboard
+            </button>
+        </div>
+    </div>
+    <!-- SheetJS for Excel Parsing -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    <script src="js/production.js"></script>
+    <script src="js/transitions.js"></script>
+    <script>
+        // Init Upload Page Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            ProductionApp.initUploadPage();
+        });
+    </script>
+</body>
+
+</html>
